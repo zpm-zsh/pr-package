@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-package",
+  "name": "Package",
+  "description": "name@version of the nearest package.json, shown inside a Node.js project.",
+  "target": "segment",
+  "variable": "pr_package",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ],
+    "commands": []
+  },
+  "settings": {
+    "PR_PACKAGE_SYMBOL": {
+      "type": "string",
+      "default": "󰏗",
+      "description": "Symbol before the package name and version."
+    }
+  },
+  "variants": [
+    {
+      "id": "version",
+      "description": "Nearest package.json has a version: symbol and name@version in yellow.",
+      "when": {
+        "projects": "node"
+      },
+      "sample": [
+        {
+          "text": "{PR_PACKAGE_SYMBOL} ",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        },
+        {
+          "text": "app@1.4.0",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "No package.json up the tree, or it has no version.",
+      "sample": []
+    }
+  ]
+}
