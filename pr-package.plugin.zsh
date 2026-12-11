@@ -16,6 +16,8 @@ typeset -g _pr_package_text=''
 function _pr_package() {
   pr_package=''
   setopt local_options extended_glob
+  local MATCH MBEGIN MEND
+  local -a match mbegin mend
 
   # Nearest package.json up the tree.
   local dir=$PWD file=''
@@ -57,6 +59,5 @@ function _pr_package() {
 }
 
 autoload -Uz add-zsh-hook
-add-zsh-hook chpwd _pr_package
 add-zsh-hook precmd _pr_package
 _pr_package
